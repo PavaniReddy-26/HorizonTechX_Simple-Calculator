@@ -1,0 +1,240 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #E0E7FF 0%, #C7D2FE 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+body.dark {
+  background: linear-gradient(135deg, #1E1B2E 0%, #2D2A4A 100%);
+}
+
+.calculator {
+  background: #FFFFFF;
+  border-radius: 2rem;
+  box-shadow: 0 30px 50px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 480px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+body.dark .calculator {
+  background: #1F1A3A;
+  box-shadow: 0 30px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* Header with Theme Toggle */
+.calc-header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 1rem 1.5rem 0 1.5rem;
+  background: transparent;
+}
+
+.theme-toggle {
+  background: rgba(0, 0, 0, 0.08);
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 2rem;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  color: #4F46E5;
+}
+
+body.dark .theme-toggle {
+  background: rgba(255, 255, 255, 0.1);
+  color: #A78BFA;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.05);
+  background: rgba(0, 0, 0, 0.12);
+}
+
+body.dark .theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.display-panel {
+  padding: 1rem 1.8rem 2rem 1.8rem;
+  background: transparent;
+}
+
+.expression-line {
+  width: 100%;
+  text-align: right;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.expression-line::-webkit-scrollbar {
+  height: 3px;
+  background: transparent;
+}
+
+.expression-line::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 20px;
+}
+
+body.dark .expression-line::-webkit-scrollbar-thumb {
+  background: #4C4A6A;
+}
+
+.full-expression {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1E1B4B;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+  display: inline-block;
+  width: 100%;
+  text-align: right;
+  font-family: 'Inter', monospace;
+  transition: color 0.3s ease;
+}
+
+body.dark .full-expression {
+  color: #F3E8FF;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.7rem;
+  padding: 1.5rem;
+  background: transparent;
+}
+
+button {
+  border: none;
+  font-size: 1.4rem;
+  font-weight: 600;
+  padding: 1rem 0;
+  border-radius: 1.2rem;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  font-family: 'Inter', system-ui;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* Light Mode Button Styles */
+.btn-number {
+  background: #F3F4F6;
+  color: #1F2937;
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+body.dark .btn-number {
+  background: #2D2A4A;
+  color: #E0E7FF;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btn-operator {
+  background: #EDE9FE;
+  color: #6D28D9;
+  font-weight: 700;
+  font-size: 1.6rem;
+}
+
+body.dark .btn-operator {
+  background: #3B2A6B;
+  color: #C4B5FD;
+}
+
+.btn-equals {
+  background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+  color: white;
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+body.dark .btn-equals {
+  background: linear-gradient(135deg, #818CF8 0%, #A78BFA 100%);
+}
+
+.btn-clear {
+  background: #FEE2E2;
+  color: #DC2626;
+  font-weight: 700;
+}
+
+body.dark .btn-clear {
+  background: #7F1D1D;
+  color: #FCA5A5;
+}
+
+.btn-delete {
+  background: #F3F4F6;
+  color: #6B7280;
+  font-weight: 600;
+  font-size: 1.3rem;
+}
+
+body.dark .btn-delete {
+  background: #2D2A4A;
+  color: #9CA3AF;
+}
+
+.btn-zero, .btn-double-zero, .btn-decimal {
+  background: #F9FAFB;
+  color: #1F2937;
+  border: 1px solid #E5E7EB;
+}
+
+body.dark .btn-zero, 
+body.dark .btn-double-zero, 
+body.dark .btn-decimal {
+  background: #2D2A4A;
+  color: #E0E7FF;
+  border: 1px solid #4C4A6A;
+}
+
+@media (max-width: 480px) {
+  .buttons {
+    gap: 0.5rem;
+    padding: 1.2rem;
+  }
+  button {
+    font-size: 1.2rem;
+    padding: 0.8rem 0;
+    border-radius: 1rem;
+  }
+  .full-expression {
+    font-size: 1.8rem;
+  }
+  .display-panel {
+    padding: 0.8rem 1.2rem 1.5rem 1.2rem;
+  }
+  .btn-operator {
+    font-size: 1.4rem;
+  }
+}
